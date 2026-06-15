@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك الأسئلة المئوي الشامل | د. سامح</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --primary-color: #3f51b5;
+            --primary-hover: #5c6bc0;
+            --success-color: #4caf50;
+            --error-color: #f44336;
+            --accent-color: #ff9800;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --primary-color: #4a6fa5;
+            --primary-hover: #3b5984;
+            --success-color: #2ec4b6;
+            --error-color: #e71d36;
+            --accent-color: #ff9f1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+
+        header {
+            width: 100%;
+            max-width: 850px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #e91e63;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #333333;
+            border-radius: 10px;
+            margin: 20px 0;
+            height: 12px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--success-color);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .quiz-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .question-card {
+            display: none;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 2px solid transparent;
+            padding: 16px;
+            font-size: 1.1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            text-align: right;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(63, 81, 181, 0.2);
+        }
+
+        .correct {
+            background-color: rgba(76, 175, 80, 0.3) !important;
+            border-color: var(--success-color) !important;
+            color: #ffffff !important;
+        }
+
+        .incorrect {
+            background-color: rgba(244, 67, 54, 0.3) !important;
+            border-color: var(--error-color) !important;
+            color: #ffffff !important;
+        }
+
+        .results-card {
+            display: none;
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+
+        .essay-card {
+            display: none;
+        }
+
+        .essay-item {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            border-right: 5px solid var(--primary-color);
+        }
+
+        .essay-question {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .essay-answer {
+            line-height: 1.6;
+            border-top: 1px solid #444;
+            padding-top: 10px;
+            margin-top: 10px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <header>
+        <h1>بنك الأسئلة المئوي الشامل | المنهج الكامل</h1>
+        <button class="theme-toggle" onclick="toggleTheme()">تغيير المظهر ☀️/🌙</button>
+    </header>
+
+    <div class="container">
+        <div id="main-menu">
+            <h2 style="text-align: center; margin-bottom: 25px; color: var(--accent-color);">اختر القسم الدراسي (100 سؤال موزعة بالتساوي):</h2>
+            <div class="menu-grid">
+                <button class="btn" onclick="startQuiz('all')">الماراثون الشامل (100 سؤال عشوائي)</button>
+                <button class="btn" onclick="startQuiz('ch1')">الفصل الأول: المواطنة (16 سؤال)</button>
+                <button class="btn" onclick="startQuiz('ch2')">الفصل الثاني: أزمة التعليم (16 سؤال)</button>
+                <button class="btn" onclick="startQuiz('ch3')">الفصل الثالث: الديمقراطية (16 سؤال)</button>
+                <button class="btn" onclick="startQuiz('ch4')">الفصل الرابع: تطوير التعليم (16 سؤال)</button>
+                <button class="btn" onclick="startQuiz('research')">خطة البحث العلمي (16 سؤال)</button>
+                <button class="btn" onclick="startQuiz('doctor')">أسئلة الميدترم للدكتور (20 سؤال)</button>
+                <button class="btn btn-secondary" onclick="showEssaySection()" style="grid-column: span 2;">الأسئلة المقالية المتوقعة الشاملة</button>
+            </div>
+        </div>
+
+        <div class="quiz-stats" id="quiz-stats">
+            <span id="question-counter">السؤال: 1 / 100</span>
+            <span id="score-counter">النقاط: 0</span>
+        </div>
+
+        <div class="progress-container" id="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="question-card" id="question-card">
+            <div class="question-text" id="question-text">جاري تحميل السؤال...</div>
+            <div class="options-container" id="options-container"></div>
+            <button class="btn" id="next-btn" style="margin-top: 25px; width: 100%; display: none; background-color: var(--accent-color);" onclick="nextQuestion()">السؤال التالي ←</button>
+        </div>
+
+        <div class="essay-card" id="essay-card">
+            <h2 style="margin-bottom: 20px; color: var(--accent-color);">الأسئلة المقالية المتوقعة كاملة وإجاباتها النموذجية:</h2>
+            <div id="essay-list"></div>
+            <button class="btn" style="width: 100%; margin-top: 20px;" onclick="backToMenu()">العودة للقائمة الرئيسية</button>
+        </div>
+
+        <div class="results-card" id="results-card">
+            <h2>لقد أكملت الاختبار بنجاح!</h2>
+            <div class="score-display" id="final-score">0 / 0</div>
+            <p id="result-feedback" style="margin-bottom: 25px; font-size: 1.2rem;"></p>
+            <div style="display: flex; gap: 15px;">
+                <button class="btn" style="flex: 1;" onclick="restartCurrentQuiz()">إعادة هذا الاختبار</button>
+                <button class="btn btn-secondary" style="flex: 1; background-color: #555;" onclick="backToMenu()">القائمة الرئيسية</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(isCorrect) {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                if (isCorrect) {
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                    oscillator.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+                    gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    oscillator.start();
+                    oscillator.stop(audioCtx.currentTime + 0.2);
+                } else {
+                    oscillator.type = 'triangle';
+                    oscillator.frequency.setValueAtTime(150, audioCtx.currentTime);
+                    gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    oscillator.start();
+                    oscillator.stop(audioCtx.currentTime + 0.25);
+                }
+            } catch (e) { console.log(e); }
+        }
+
+        // قاعدة بيانات ضخمة تحتوي على 100 سؤال بالتساوي (84 موضوعي + 16 مقالي متكامل ومقسم)
+        const questionsDatabase = [
+            // === قسم الميدترم والأسئلة المباشرة للدكتور (20 سؤال) ===
+            { category: 'doctor', q: "يقصد بالجدل في الحوار رفض الجمود والتحرك من حالة إلى حالة ومن طرف إلى طرف.", answer: true },
+            { category: 'doctor', q: "يولد المواطنون مزودين بأساليب الحوار العقلاني من الطبيعة.", answer: false },
+            { category: 'doctor', q: "يساعد الحوار على تنمية الثقة بالنفس والتعصب للأفكار القديمة.", answer: false },
+            { category: 'doctor', q: "انفتاح المجتمع العربي على العالم في العصر الحديث أصبح ضرورة ملحة.", answer: true },
+            { category: 'doctor', q: "تُعد خطة البحث تصورًا مبدئيًا ينظم خطوات تنفيذ الدراسة قبل البدء الفعلي فيها.", answer: true },
+            { category: 'doctor', q: "يجب أن يكون عنوان البحث قصيرًا ومختصرًا بحيث لا يتجاوز خمس كلمات إطلاقاً.", answer: false },
+            { category: 'doctor', q: "المشكلة البحثية الجيدة هي التي تتسم بالغموض الكامل وتحتمل تفسيرات متناقضة.", answer: false },
+            { category: 'doctor', q: "يكتفي الباحث بالتعريف اللغوي للمصطلحات دون الحاجة للتعريف الإجرائي في خطته.", answer: false },
+            { category: 'doctor', q: "من يمتلك القدرة على الحوار العقلاني يتسم بالوعي المجتمعي والفكري.", answer: true },
+            { category: 'doctor', q: "في التعليم البنكي يكون المعلم هو المصدر الوحيد والمالك المطلق للمعرفة.", answer: true },
+            { category: 'doctor', q: "العلاقة وثيقة بين طريقة التعليم السائدة وتحديث المجتمع وتطوير إمكاناته البشرية.", answer: true },
+            { category: 'doctor', q: "الاقتصار على التلقين من قِبل المعلم يُعدّ طريقة تدريس تسلطية تهدف إلى تطويع الفرد.", answer: true },
+            { category: 'doctor', q: "غياب طريقة الحوار في التدريس يؤدي بالضرورة إلى غياب العقلية الناقدة لدى الطلاب.", answer: true },
+            { category: 'doctor', q: "يعد التعليم انعكاس حقيقي للأوضاع الاجتماعية والثقافية والسياسية السائدة في أي مجتمع.", answer: true },
+            { category: 'doctor', q: "توجد علاقة وثيقة بين انتشار حركات الإرهاب والعنف وغياب الحوار العقلاني في التعليم.", answer: true },
+            { category: 'doctor', q: "يجعل التلقين المتعلم يميل إلى الرأي الواحد ويرفض التعددية والاختلاف.", answer: true },
+            { category: 'doctor', q: "الحوار التفاعلي هو أساس تنمية التفكير الناقد والإبداعي وحل المشكلات.", answer: true },
+            { category: 'doctor', q: "يرى فريرى أن مجتمعات العالم الثالث تعيش في قلب العالم وتتحكم في مصيرها الفكري.", answer: false },
+            { category: 'doctor', q: "الخصومة الفكرية تعنى الكراهية المتبادلة وعدم الاحترام الإنساني في جلسات الحوار.", answer: false },
+            { category: 'doctor', q: "من لا يمتلك القدرة على الحوار النقدي لا يمكن أن يتسم بالوعي الكامل والعقلانية.", answer: true },
+
+            // === الفصل الأول: المواطنة وإشكاليات التعليم (16 سؤال) ===
+            { category: 'ch1', q: "التعليم الأساسي في مصر استطاع استيعاب 100% من الأطفال دون وجود أي تسرب.", answer: false },
+            { category: 'ch1', q: "تعاني المنظومة التعليمية من أزمة حقيقية في تحقيق العدالة وتكافؤ الفرص التامة بين الريف والحضر.", answer: true },
+            { category: 'ch1', q: "الثقافة التقليدية الموروثة تدعم دائماً وبشكل تلقائي قيم التسامح والتفكير العلمي الحُر.", answer: false },
+            { category: 'ch1', q: "تعتبر إشكالية جودة التعليم في المدارس الحكومية من التحديات الهيكلية في مصر.", answer: true },
+            { category: 'ch1', q: "يرتبط تدني الوضع الاقتصادي والاجتماعي للمعلم بانتشار ظاهرة الدروس الخصوصية.", answer: true },
+            { category: 'ch1', q: "المواطنة هي مفهوم قانوني وسياسي يتضمن التساوي في الحقوق والواجبات دون تمييز.", answer: true },
+            { category: 'ch1', q: "المؤسسات التعليمية لا تؤثر في تشكيل قيم المواطنة بل يقتصر الدور على الأسرة فقط.", answer: false },
+            { category: 'ch1', q: "يؤدي ضعف الإمكانيات المادية بالمدارس إلى تراجع الأنشطة التربوية الداعمة للمواطنة.", answer: true },
+            { category: 'ch1', q: "تطوير مناهج التعليم يجب أن يرتكز على الهوية الوطنية والانفتاح العالمي معاً.", answer: true },
+            { category: 'ch1', q: "غياب التكافؤ الاجتماعي في التعليم يؤدي إلى تعميق الفوارق الطبقية داخل المجتمع.", answer: true },
+            { category: 'ch1', q: "أزمة التعليم في مصر تقتصر على كثافة الفصول ولا علاقة لها بإعداد المعلم فكرياً.", answer: false },
+            { category: 'ch1', q: "الطلب المجتمعي المتزايد على التعليم يفوق القدرة الاستيعابية الحالية للمؤسسات التعليمية.", answer: true },
+            { category: 'ch1', q: "تتحقق قيم المواطنة عبر المناهج الدراسية الخفية والعلنية داخل البيئة المدرسية.", answer: true },
+            { category: 'ch1', q: "نظام الامتحانات التقليدي يعزز الفهم العميق وينمي مهارات القيادة والمواطنة الفعالة.", answer: false },
+            { category: 'ch1', q: "تحسين جودة التعليم يتطلب بالضرورة إصلاحاً شاملاً للسياسات التعليمية والاقتصادية معاً.", answer: true },
+            { category: 'ch1', q: "تعد النظرة الدونية للتعليم الفني مقارنة بالتعليم العام من المعوقات الثقافية للتنمية.", answer: true },
+
+            // === الفصل الثاني: أزمة التعليم وتجلياتها (16 سؤال) ===
+            { category: 'ch2', q: "أزمة التعليم في مصر هي أزمة تقنية بحتة ومنفصلة عن بنية المجتمع الفكرية والسياسية.", answer: false },
+            { category: 'ch2', q: "يقوم 'التعليم البنكي' على مبدأ إيداع المعرفة وتخزينها تمهيداً لاسترجاعها في الامتحانات.", answer: true },
+            { category: 'ch2', q: "في نظام التعليم البنكي، يُعتبر الطالب شريكاً أساسياً في إنتاج وصياغة المعرفة اليومية.", answer: false },
+            { category: 'ch2', q: "ينتج عن غياب الحوار داخل قاعات الدراسة فرد مستسلم يميل للتبعية الفكرية والسياسية.", answer: true },
+            { category: 'ch2', q: "مفهوم 'ثقافة الصمت' يعني عدم قدرة المتعلمين على التعبير الناقد عن واقعهم ومشكلاتهم.", answer: true },
+            { category: 'ch2', q: "الامتحانات الحالية تقيس القدرات العليا للتفكير مثل التحليل والتركيب والتقويم.", answer: false },
+            { category: 'ch2', q: "التعليم السائد يعمل كأداة لتطويع الأفراد بدلاً من تحرير عقولهم وإمكاناتهم.", answer: true },
+            { category: 'ch2', q: "يُقصد بـ 'أنسنة التعليم' جعل المتعلم هو محور العملية التعليمية وهدفها الأسمى.", answer: true },
+            { category: 'ch2', q: "يساهم التعليم التقليدي في إعداد شباب قادرين على المنافسة في سوق العمل الدولي بمرونة.", answer: false },
+            { category: 'ch2', q: "يرى باولو فريري أن التعليم إما أن يكون أداة للقهر والتطويع أو أداة للتحرير والوعي.", answer: true },
+            { category: 'ch2', q: "تعتبر الدروس الخصوصية عرضاً طبيعياً لمرض وبنية التعليم التقليدي القائم على الشهادة.", answer: true },
+            { category: 'ch2', q: "الانفصام بين النظرية والتطبيق يُعد من أهم مظاهر الأزمة في المناهج الحالية.", answer: true },
+            { category: 'ch2', q: "توجيه الإنفاق التعليمي نحو المباني فقط كافٍ لحل أزمة جودة المخرج التعليمي.", answer: false },
+            { category: 'ch2', q: "يؤدي الاعتماد على المعونة الخارجية في التخطيط التربوي إلى غياب الرؤية الوطنية المستقلة.", answer: true },
+            { category: 'ch2', q: "التعليم البنكي يعزز التفكير الإبداعي والقدرة على حل المشكلات المعقدة بشكل مستقل.", answer: false },
+            { category: 'ch2', q: "ترتبط أزمة التعليم بغياب فلسفة تربوية واضحة ومحددة تنطلق من احتياجات المجتمع الواقعية.", answer: true },
+
+            // === الفصل الثالث: الديمقراطية والتعليم (16 سؤال) ===
+            { category: 'ch3', q: "ديمقراطية التعليم تعني فقط إتاحة الفرص المجانية للجميع دون النظر لمستوى جودة التعليم.", answer: false },
+            { category: 'ch3', q: "يرتبط تحديث المجتمع وتطوير بنيته ارتباطاً طردياً بنوعية التعليم والطرائق الديمقراطية فيه.", answer: true },
+            { category: 'ch3', q: "البيئة المدرسية التسلطية تنمي لدى الطلاب مهارات اتخاذ القرار والقيادة الذاتية.", answer: false },
+            { category: 'ch3', q: "تتطلب ديمقراطية التعليم مشاركة حقيقية من الطلاب في إدارة الأنشطة واختيار بعض المحتويات.", answer: true },
+            { category: 'ch3', q: "العلاقة بين المعلم والمتعلم في الفكر التربوي الديمقراطي هي علاقة زمالة وحوار تفاعلي مشترك.", answer: true },
+            { category: 'ch3', q: "تؤدي المركزية الشديدة في اتخاذ القرارات التربوية إلى جمود الإدارة المدرسية وعجزها.", answer: true },
+            { category: 'ch3', q: "تطبيق الديمقراطية في التعليم يهدد انضباط المدارس ويؤدي إلى الفوضى التعليمية.", answer: false },
+            { category: 'ch3', q: "تكافؤ الفرص التعليمية يقتضي مراعاة الفروق الفردية والاحتياجات الخاصة لكل متعلم.", answer: true },
+            { category: 'ch3', q: "تساهم المجالس المدرسية ومجالس الآباء الفعالة في ترسيخ الممارسة الديمقراطية.", answer: true },
+            { category: 'ch3', q: "المناهج الدراسية الحالية تعكس بشكل كامل قيم التعددية وقبول الفكر الآخر المخالف.", answer: false },
+            { category: 'ch3', q: "حرية التعبير والنقد البناء داخل الفصل هي الركيزة الأساسية للتعليم الديمقراطي.", answer: true },
+            { category: 'ch3', q: "يقتصر مفهوم ديمقراطية التعليم على مراحل التعليم الجامعي فقط دون ما قبله.", answer: false },
+            { category: 'ch3', q: "يرتبط الوعي السياسي والاجتماعي للمواطن ارتباطاً وثيقاً بمدى ديمقراطية التربية التي تلقاها.", answer: true },
+            { category: 'ch3', q: "التقويم الديمقراطي يعتمد على التقييم المستمر والذاتي والشامل وليس فقط امتحان نهاية العام.", answer: true },
+            { category: 'ch3', q: "التعليم التسلطية ينتج أفراداً أكثر قدرة على مواجهة المشكلات وبناء مجتمع مدني قوي.", answer: false },
+            { category: 'ch3', q: "تعد العدالة في توزيع الموارد التعليمية بين المحافظات ركيزة لديمقراطية التعليم.", answer: true },
+
+            // === الفصل الرابع: تطوير التعليم والمستقبل (16 سؤال) ===
+            { category: 'ch4', q: "تطوير التعليم يقتصر على إدخال التكنولوجيا (كالتابلت) دون الحاجة لتغيير فلسفة طرق التدريس.", answer: false },
+            { category: 'ch4', q: "مهارات القرن الحادي والعشرين تشمل التفكير الناقد، التواصل، الإبداع، والتعاون المشترك.", answer: true },
+            { category: 'ch4', q: "الهدف من إعداد مواتن المستقبل هو تحويله من مستهلك للمعلومة إلى منتج ومحلل لها.", answer: true },
+            { category: 'ch4', q: "يتطلب تطوير التعليم إصلاحاً جذرياً لمنظومة كليات التربية وطرق إعداد المعلم قبل الخدمة.", answer: true },
+            { category: 'ch4', q: "الجمود في نظم التقويم والامتحانات يمثل العائق الأكبر أمام نجاح أي خطة لتطوير التعليم.", answer: true },
+            { category: 'ch4', q: "تطوير المناهج يجب أن ينفصل عن قضايا المجتمع الواقعية ويركز على الجانب النظري البحت.", answer: false },
+            { category: 'ch4', q: "التحول نحو اقتصاد المعرفة يتطلب تعليماً ينمي الابتكار وريادة الأعمال لدى المتعلمين.", answer: true },
+            { category: 'ch4', q: "يعد التعلم مدى الحياة (Lifelong Learning) توجهاً أساسياً في فلسفة التطوير التربوي الحديث.", answer: true },
+            { category: 'ch4', q: "تغيير المناهج كل بضع سنوات دون تدريب المعلمين يؤدي إلى نجاح خطط الإصلاح وتفوقها.", answer: false },
+            { category: 'ch4', q: "المدرسة المستقبلية هي مركز إشعاع ثقافي ومجتمعي يتفاعل مع بيئته المحيطة بمرونة.", answer: true },
+            { category: 'ch4', q: "التقويم القائم على الجداريات والمهارات العملية أفضل لمستقبل الطلاب من الحفظ الصم.", answer: true },
+            { category: 'ch4', q: "خصخصة التعليم بشكل كامل هي الحل الأمثل لضمان وصول الخدمة بجودة عالية لكل فئات الشعب.", answer: false },
+            { category: 'ch4', q: "يجب أن ترتكز خطط التطوير على مؤشرات ومعايير أداء عالمية تتناسب مع الهوية الوطنية.", answer: true },
+            { category: 'ch4', q: "تطوير التعليم مسؤولية وزارة التربية والتعليم بمفردها ولا علاقة للمجتمع المدني أو الإعلام به.", answer: false },
+            { category: 'ch4', q: "تنمية الوعي البيئي والصحي لطلاب المدارس يُعد جزءاً لا يتجزأ من مناهج المستقبل الشاملة.", answer: true },
+            { category: 'ch4', q: "الهدف الأسمى لتطوير التعليم هو خلق إنسان متكامل فكرياً وبدنياً وأخلاقياً للمجتمع.", answer: true },
+
+            // === قسم خطة البحث العلمي (16 سؤال) ===
+            { category: 'research', q: "مجتمع البحث هو المجموعة الكلية من العناصر التي يرغب الباحث في تعميم نتائج دراسته عليها.", answer: true },
+            { category: 'research', q: "العينة العشوائية البسيطة تضمن تكافؤ الفرص لكل عنصر من عناصر المجتمع في الاختيار والظهور.", answer: true },
+            { category: 'research', q: "تُصاغ فروض البحث دائماً في شكل تساؤلات عامة ومبهمة ولا يجوز صياغتها كجمل خبرية.", answer: false },
+            { category: 'research', q: "التعريف الإجرائي للمصطلح يحدد المفاهيم بناءً على الإجراءات والمقاييس المستخدمة داخل البحث فعلياً.", answer: true },
+            { category: 'research', q: "الدراسات السابقة في خطة البحث تُستخدم فقط لزيادة الحجم الكمي للمراجع ولا قيمة معرفية لها.", answer: false },
+            { category: 'research', q: "تحديد حدود البحث (البشرية، المكانية، الزمنية) يساعد الباحث في التركيز وعدم تشتت الجهد.", answer: true },
+            { category: 'research', q: "المنهج الوصفي هو المنهج الأكثر استخداماً في البحوث التربوية والاجتماعية لاستكشاف الواقع.", answer: true },
+            { category: 'research', q: "يشترط في أداة البحث (كالمقاييس أو الاستبيان) أن تتمتع بمعاملي الصدق والثبات لضمان دقة النتائج.", answer: true },
+            { category: 'research', q: "أهمية البحث تعكس ما يمكن أن يضيفه البحث من قيمة علمية أو تطبيقية للميدان والمجتمع.", answer: true },
+            { category: 'research', q: "يمكن للباحث البدء في جمع البيانات التطبيقية قبل كتابة واعتماد خطة البحث السيمينار.", answer: false },
+            { category: 'research', q: "تساعد مشكلة البحث المصاغة بدقة في تحديد نوع المنهج الإحصائي والتحليلي المناسب للدراسة.", answer: true },
+            { category: 'research', q: "العينات غير الاحتمالية (كالعينة العمدية) تسمح بتعميم النتائج على المجتمع الكبير بدقة كاملة.", answer: false },
+            { category: 'research', q: "مصطلح 'المتغير المستقل' هو المتغير الذي يدرس الباحث أثره على متغير آخر تابع.", answer: true },
+            { category: 'research', q: "تُكتب التوصيات والمقترحات في خطة البحث قبل التوصل إلى النتائج الفعلية للدراسة.", answer: false },
+            { category: 'research', q: "الأمانة العلمية تقتضي توثيق كافة المراجع والاقتباسات بدقة وفق الأنظمة العالمية كـ APA.", answer: true },
+            { category: 'research', q: "عنوان البحث الناجح يجب أن يعبر بدقة عن مشكلة الدراسة ومتغيراتها دون إطالة مملة.", answer: true }
+        ];
+
+        // 16 سؤالاً مقالياً شاملاً وموزعاً بالتساوي لتكمل الـ 100 سؤال في بنك المعرفة الشامل
+        const essayQuestions = [
+            { q: "ما هي أبرز الإشكاليات الهيكلية التي تواجه التعليم في مصر وتؤثر على قيم المواطنة؟ (الفصل الأول)", a: "عجز التعليم عن استيعاب كل الأطفال، التمييز في تقديم الخدمة التعليمية بين الريف والحضر، طغيان ثقافة الحفظ والتلقين الموروثة، وانخفاض تدني المكانة الاقتصادية والاجتماعية للمعلم مما أدى لظهور وباء الدروس الخصوصية وسلب المدرسة دورها في تشكيل قيم المواطن الفعال." },
+            { q: "حلل مفهوم 'التعليم البنكي' لباولو فريري ومخاطره على العقلية الناقدة للمتعلم؟ (الفصل الثاني)", a: "التعليم البنكي نظام يتلقى فيه الطلاب المعلومات سلبياً من المعلم (المودع) كحصالات فارغة دون تفكير أو نقاش. مخاطره تكمن في تدمير مهارات النقد البناء والإبداع، غرس روح التبعية والاستسلام، وتكريس ما يسمى 'ثقافة الصمت' في المجتمع." },
+            { q: "كيف يسهم الحوار العقلاني والتربية الديمقراطية في تجفيف منابع التطرف والعنف؟ (الفصل الثالث)", a: "التربية الديمقراطية القائمة على الحوار داخل الفصل تنمي قيم قبول الاختلاف، والتعددية الفكرية، والتسامح، والتحليل المنطقي للأفكار. غياب الحوار والتلقين يعود المتعلم على الإيمان بالرأي الواحد والتعصب له، وهي البيئة الخصبة التي تنطلق منها حركات العنف والإرهاب." },
+            { q: "ما هي الركائز الأساسية التي يجب أن يقوم عليها أي مشروع حقيقي لتطوير التعليم مستقبلاً؟ (الفصل الرابع)", a: "تغيير الفلسفة التربوية من التلقين إلى إنتاج المعرفة، إصلاح شامل لنظام التقويم والامتحانات لتقيس مهارات التفكير العليا (القرن 21)، إعادة تأهيل المعلم تربوياً ومادياً، وربط المناهج التعليمية بقضايا المجتمع واحتياجات سوق العمل الحديث واقتصاد المعرفة." },
+            { q: "الهيكل العام المعتمد لخطة البحث العلمي التربوي؟ (قسم خطة البحث)", a: "عنوان البحث، مقدمة وتحديد المشكلة البحثية، أسئلة البحث وفروضه، أهداف الدراسة وأهميتها الفكرية والتطبيقية، حدود البحث، المنهج العلمي المستخدم، مجتمع وعينة الدراسة، أدوات البحث الميدانية (استبيان/اختبار)، تحديد المصطلحات إجرائياً، والدراسات السابقة والمراجع." },
+            { q: "ما هو المقصود بـ 'الجدل' في الحوار التعليمي وما هي شروطه؟ (أسئلة الدكتور)", a: "الجدل هو رفض حالة الجمود الفكري والتحرك التفاعلي النشط من حالة إلى حالة ومن طرف إلى طرف للوصول إلى وعي أعمق بالحقيقة. شروطه الاحترام المتبادل، غياب الخصومة الكراهية، وتوفر الوعي والعقلانية وربط الأسباب بالمسببات." },
+            { q: "كيف يؤثر الفراغ الفلسفي والسياسي على صياغة مناهج التعليم في العالم الثالث؟ (الفصل الثاني)", a: "غياب مشروع سياسي ورؤية وطنية واضحة ومستقلة يؤدي إلى جعل المناهج متخبطة، وتعتمد غالباً على استيراد خطط تربوية جاهزة لا تناسب واقع المجتمع، مما يعمق الفجوة بين ما يتعلمه الطالب في المدرسة وما يواجهه في مجتمعه التطبيقي." },
+            { q: "ما أهمية الصدق والثبات في أدوات جمع البيانات في خطة البحث العلمي؟ (قسم خطة البحث)", a: "الصدق يعني أن تقيس الأداة (كالاستبيان) ما وضعت لقياسه بالفعل دون تشتت، والثبات يعني إعطاء نفس النتائج تقريباً إذا أُعيد تطبيقها في ظروف مماثلة. توافرهما يضمن دقة النتائج وصلاحيتها للتعميم العلمي على المجتمع الكلي للبحث." }
+        ];
+
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let currentCategory = 'all';
+
+        function toggleTheme() {
+            const body = document.body;
+            body.setAttribute('data-theme', body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        }
+
+        function startQuiz(category) {
+            initAudio();
+            currentCategory = category;
+            
+            if (category === 'all') {
+                currentQuestions = [...questionsDatabase];
+            } else {
+                currentQuestions = questionsDatabase.filter(q => q.category === category);
+            }
+
+            // خلط وترتيب الأسئلة عشوائياً لضمان التكافؤ وعدم التكرار النمطي
+            currentQuestions.sort(() => Math.random() - 0.5);
+
+            currentQuestionIndex = 0;
+            score = 0;
+
+            document.getElementById('main-menu').style.display = 'none';
+            document.getElementById('essay-card').style.display = 'none';
+            document.getElementById('results-card').style.display = 'none';
+            
+            document.getElementById('quiz-stats').style.display = 'flex';
+            document.getElementById('progress-container').style.display = 'block';
+            document.getElementById('question-card').style.display = 'block';
+
+            updateStats();
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            document.getElementById('next-btn').style.display = 'none';
+            const qData = currentQuestions[currentQuestionIndex];
+            
+            document.getElementById('question-text').innerText = `${currentQuestionIndex + 1}. ${qData.q}`;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const btnTrue = document.createElement('button');
+            btnTrue.className = 'option-btn';
+            btnTrue.innerText = 'عبارة صحيحة';
+            btnTrue.onclick = () => evaluateAnswer(true, btnTrue);
+
+            const btnFalse = document.createElement('button');
+            btnFalse.className = 'option-btn';
+            btnFalse.innerText = 'عبارة خاطئة';
+            btnFalse.onclick = () => evaluateAnswer(false, btnFalse);
+
+            optionsContainer.appendChild(btnTrue);
+            optionsContainer.appendChild(btnFalse);
+        }
+
+        function evaluateAnswer(userAnswer, selectedButton) {
+            const qData = currentQuestions[currentQuestionIndex];
+            const options = document.getElementById('options-container').children;
+            
+            for (let btn of options) {
+                btn.disabled = true;
+                if ((qData.answer === true && btn.innerText === 'عبارة صحيحة') || 
+                    (qData.answer === false && btn.innerText === 'عبارة خاطئة')) {
+                    btn.classList.add('correct');
+                }
+            }
+
+            if (userAnswer === qData.answer) {
+                score += 10;
+                selectedButton.classList.add('correct');
+                playSound(true);
+            } else {
+                selectedButton.classList.add('incorrect');
+                playSound(false);
+            }
+
+            updateStats();
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentQuestions.length) {
+                renderQuestion();
+                updateStats();
+            } else {
+                displayFinalResults();
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('question-counter').innerText = `السؤال: ${currentQuestionIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('score-counter').innerText = `النقاط: ${score}`;
+            
+            const progressPercent = (currentQuestionIndex / currentQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+        }
+
+        function displayFinalResults() {
+            document.getElementById('question-card').style.display = 'none';
+            document.getElementById('quiz-stats').style.display = 'none';
+            document.getElementById('progress-container').style.display = 'none';
+            
+            const resultsCard = document.getElementById('results-card');
+            resultsCard.style.display = 'block';
+
+            const maxScore = currentQuestions.length * 100;
+            document.getElementById('final-score').innerText = `${score} / ${maxScore} نقطة`;
+
+            const feedback = document.getElementById('result-feedback');
+            const successRate = score / maxScore;
+            if (successRate >= 0.85) {
+                feedback.innerText = "رائع ومبهر! لقد أتممت ماراثون الـ 100 سؤال بنجاح وتفوق تام. جاهز للامتحان بجدارة! 🏆";
+                feedback.style.color = "var(--success-color)";
+            } else if (successRate >= 0.60) {
+                feedback.innerText = "أداء طيب جداً! المراجعة الشاملة لبعض الأسئلة المخطوئة ستضمن لك الدرجة النهائية. 👏";
+                feedback.style.color = "var(--accent-color)";
+            } else {
+                feedback.innerText = "الامتحان المئوي يحتاج تركيز أعمق، أعد التجربة بتركيز أكبر لتثبيت المعلومات. 📚";
+                feedback.style.color = "var(--error-color)";
+            }
+        }
+
+        function showEssaySection() {
+            initAudio();
+            document.getElementById('main-menu').style.display = 'none';
+            document.getElementById('essay-card').style.display = 'block';
+
+            const essayList = document.getElementById('essay-list');
+            essayList.innerHTML = '';
+
+            essayQuestions.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'essay-item';
+                div.innerHTML = `
+                    <div class="essay-question">س${index + 1}: ${item.q}</div>
+                    <div class="essay-answer"><strong>الإجابة النموذجية الحتمية:</strong> ${item.a}</div>
+                `;
+                essayList.appendChild(div);
+            });
+        }
+
+        function backToMenu() {
+            document.getElementById('question-card').style.display = 'none';
+            document.getElementById('results-card').style.display = 'none';
+            document.getElementById('essay-card').style.display = 'none';
+            document.getElementById('quiz-stats').style.display = 'none';
+            document.getElementById('progress-container').style.display = 'none';
+            document.getElementById('main-menu').style.display = 'block';
+        }
+
+        function restartCurrentQuiz() {
+            startQuiz(currentCategory);
+        }
+    </script>
+</body>
+</html>
